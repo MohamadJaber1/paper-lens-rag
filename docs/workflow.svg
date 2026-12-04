@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="307" viewBox="0 0 1000 307" role="img" aria-labelledby="title">
+  <title id="title">Paper ingestion and question answering</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L6 3L0 6Z" fill="#404040"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="305" fill="#fafafa" stroke="#dedede"/>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#222">
+    <text x="32" y="34" font-weight="650">Index a paper</text>
+    <text x="32" y="161" font-weight="650">Answer a question</text>
+    <rect x="32" y="48" width="133" height="44" fill="#fff" stroke="#727272"/>
+    <text x="98.5" y="76" text-anchor="middle">Upload PDF</text>
+    <path d="M165 70H207" stroke="#404040" marker-end="url(#arrow)"/>
+    <rect x="212" y="48" width="145" height="44" fill="#fff" stroke="#727272"/>
+    <text x="284.5" y="76" text-anchor="middle">Parse and chunk</text>
+    <path d="M357 70H399" stroke="#404040" marker-end="url(#arrow)"/>
+    <rect x="404" y="48" width="153" height="44" fill="#fff" stroke="#727272"/>
+    <text x="480.5" y="76" text-anchor="middle">Embed chunks</text>
+    <path d="M557 70H599" stroke="#404040" marker-end="url(#arrow)"/>
+    <rect x="604" y="48" width="130" height="44" fill="#fff" stroke="#727272"/>
+    <text x="669" y="76" text-anchor="middle">OpenSearch</text>
+    <g fill="#fff" stroke="#727272">
+      <rect x="32" y="177" width="164" height="62"/>
+      <rect x="225" y="177" width="178" height="62"/>
+      <rect x="432" y="177" width="172" height="62"/>
+      <rect x="633" y="177" width="164" height="62"/>
+      <rect x="826" y="177" width="142" height="62"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="114" y="202">Guardrails<tspan x="114" dy="20" font-size="13">Check scope and plan</tspan></text>
+      <text x="314" y="202">Hybrid search<tspan x="314" dy="20" font-size="13">BM25 + vectors + RRF</tspan></text>
+      <text x="518" y="202">Grounding<tspan x="518" dy="20" font-size="13">Answer from excerpts</tspan></text>
+      <text x="715" y="202">Citation check<tspan x="715" dy="20" font-size="13">Match IDs to evidence</tspan></text>
+      <text x="897" y="202">Cited answer<tspan x="897" dy="20" font-size="13">Show source excerpts</tspan></text>
+      <text x="715" y="284" font-size="13">Unsupported or no valid source → Insufficient evidence</text>
+    </g>
+    <g fill="none" stroke="#404040" marker-end="url(#arrow)">
+      <path d="M196 208H221"/>
+      <path d="M403 208H428"/>
+      <path d="M604 208H629"/>
+      <path d="M797 208H822"/>
+      <path d="M715 239V266"/>
+      <path d="M669 92V122H314V173"/>
+    </g>
+    <text x="480" y="115" text-anchor="middle" font-size="13">Search the selected papers only</text>
+  </g>
+</svg>

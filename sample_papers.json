@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Attention Is All You Need",
+    "source": "arXiv:1706.03762",
+    "pdf_url": "https://arxiv.org/pdf/1706.03762",
+    "filename": "attention-is-all-you-need.pdf"
+  },
+  {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "source": "arXiv:2005.11401",
+    "pdf_url": "https://arxiv.org/pdf/2005.11401",
+    "filename": "retrieval-augmented-generation.pdf"
+  }
+]

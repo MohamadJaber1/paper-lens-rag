@@ -1,0 +1,11 @@
+docling==2.129.0
+fastapi==0.119.0
+fastembed==0.7.3
+httpx==0.28.1
+opensearch-py==3.0.0
+pydantic==2.12.3
+python-dotenv==1.1.1
+python-multipart==0.0.20
+transformers==4.57.1
+uvicorn[standard]==0.38.0
+pytest==8.4.2

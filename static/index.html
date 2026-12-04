@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Lens</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <header>
+      <span class="eyebrow">SCIENTIFIC RAG</span>
+      <h1>Paper Lens</h1>
+      <p>Ask grounded questions across your research library.</p>
+    </header>
+
+    <label class="drop-zone" id="drop-zone">
+      <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+      <span class="upload-icon">＋</span>
+      <strong>Drop papers here</strong>
+      <small>or click to browse · PDF · max 30 MB</small>
+    </label>
+    <p id="upload-status" class="status" role="status"></p>
+
+    <div class="library-title">
+      <h2>Library</h2>
+      <span id="paper-count">0 papers</span>
+    </div>
+    <div id="paper-list" class="paper-list"></div>
+  </aside>
+
+  <main>
+    <section class="hero" id="empty-state">
+      <div class="mark">PL</div>
+      <h2>Evidence before answers.</h2>
+      <p>Upload one or more papers, select them, and ask about methods, findings, tables, limitations, or comparisons.</p>
+      <div class="prompts">
+        <button data-prompt="Summarize the paper's main contribution and evidence.">Main contribution</button>
+        <button data-prompt="What methodology did the authors use, and what are its limitations?">Method and limits</button>
+        <button data-prompt="Compare the findings and assumptions across the selected papers.">Compare papers</button>
+      </div>
+    </section>
+
+    <section id="conversation" class="conversation" aria-live="polite"></section>
+
+    <footer class="composer">
+      <div id="selection-label">Select at least one paper to begin</div>
+      <form id="chat-form">
+        <textarea id="question" rows="1" maxlength="2000" placeholder="Ask about the selected papers…" disabled></textarea>
+        <button id="send" type="submit" disabled aria-label="Send">↑</button>
+      </form>
+      <small>Answers are limited to retrieved evidence. Always verify critical claims in the original PDF.</small>
+    </footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

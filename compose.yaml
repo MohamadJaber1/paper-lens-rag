@@ -1,0 +1,38 @@
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+    environment:
+      discovery.type: single-node
+      plugins.security.disabled: "true"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: LocalDemoOnly-ChangeMe-9x!
+      OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - search-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+      UPLOAD_DIR: /app/data/papers
+      FASTEMBED_CACHE_PATH: /root/.cache/fastembed
+    ports:
+      - "8000:8000"
+    volumes:
+      - paper-data:/app/data/papers
+      - model-cache:/root/.cache
+    depends_on:
+      opensearch:
+        condition: service_healthy
+
+volumes:
+  search-data:
+  paper-data:
+  model-cache:
